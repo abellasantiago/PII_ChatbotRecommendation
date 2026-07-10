@@ -1,0 +1,465 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 2080" width="1900" height="2080" font-family="Segoe UI,Arial,sans-serif">
+
+<defs>
+  <filter id="sh" x="-8%" y="-8%" width="116%" height="130%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2937" flood-opacity="0.12"/>
+  </filter>
+  <marker id="tri" markerWidth="16" markerHeight="16" refX="13" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L13 6 L1 11 Z" fill="#ffffff" stroke="#7a828f" stroke-width="1.4"/>
+  </marker>
+  <marker id="triL" markerWidth="16" markerHeight="16" refX="13" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L13 6 L1 11 Z" fill="#ffffff" stroke="#5b6472" stroke-width="1.4"/>
+  </marker>
+  <marker id="vee" markerWidth="14" markerHeight="14" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L10 5 L1 9" fill="none" stroke="#5b6472" stroke-width="1.5"/>
+  </marker>
+  <marker id="veeL" markerWidth="14" markerHeight="14" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 1 L10 5 L1 9" fill="none" stroke="#5b6472" stroke-width="1.5"/>
+  </marker>
+  <marker id="diamond" markerWidth="20" markerHeight="14" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#ffffff" stroke="#5b6472" stroke-width="1.3"/>
+  </marker>
+  <marker id="diaL" markerWidth="20" markerHeight="14" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1 6 L8 1 L15 6 L8 11 Z" fill="#ffffff" stroke="#5b6472" stroke-width="1.3"/>
+  </marker>
+</defs>
+<style>
+  .card{fill:#ffffff;stroke:#dbe1ec;stroke-width:1;}
+  .st{font-size:11px;fill:#64748b;font-style:italic;font-family:Segoe UI,Arial;}
+  .nm{font-size:14.5px;font-weight:700;font-family:Segoe UI,Arial;}
+  .mem{font-size:12px;fill:#334155;font-family:Consolas,Menlo,monospace;}
+  .note{font-size:11px;fill:#6b7280;font-style:italic;font-family:Segoe UI,Arial;}
+  .elab{font-size:11px;fill:#475569;font-family:Segoe UI,Arial;}
+</style>
+<rect width="1900" height="2080" fill="#f5f7fb"/>
+<text x="950" y="46" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="800" fill="#1f2937">Sistema de Recomendación Musical · Diagrama de Clases (UML)</text>
+<text x="950" y="72" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#6b7280">Bot de Discord en C# / .NET — Patrones: Facade · Singleton · Strategy · Command · Repository · Template Method</text>
+<g>
+<rect x="50" y="100" width="1800" height="385" rx="16" fill="#0e9aa7" fill-opacity="0.04" stroke="#0e9aa7" stroke-opacity="0.5" stroke-dasharray="2 5" stroke-width="1.4"/>
+<rect x="66" y="84" width="376.59999999999997" height="25" rx="6" fill="#0e9aa7"/>
+<text x="254.29999999999998" y="100.5" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12.5" font-family="Segoe UI,Arial,sans-serif">Capa de Presentación — Bot de Discord (Discord.NET)</text>
+</g>
+<g transform="translate(90,160)" filter="url(#sh)">
+<rect class="card" width="230" height="104" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 104 L 0 104 Z" fill="#2f7bed"/>
+<rect width="230" height="104" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="115" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="115" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IBot</text>
+<line x1="0" y1="46" x2="230" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ StartAsync(sp) : Task</text>
+<text class="mem" x="16" y="85">+ StopAsync() : Task</text>
+</g>
+<g transform="translate(90,300)" filter="url(#sh)">
+<rect class="card" width="230" height="139" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 139 L 0 139 Z" fill="#0e9aa7"/>
+<rect width="230" height="139" rx="12" fill="none" stroke="#0e9aa7" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="115" y="21" text-anchor="middle" fill="#0e9aa7">Bot</text>
+<line x1="0" y1="32" x2="230" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">- client : DiscordSocketClient</text>
+<text class="mem" x="16" y="71">- commands : CommandService</text>
+<line x1="0" y1="81" x2="230" y2="81" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="101">+ StartAsync(sp) : Task</text>
+<text class="mem" x="16" y="120">+ StopAsync() : Task</text>
+</g>
+<g transform="translate(360,300)" filter="url(#sh)">
+<rect class="card" width="220" height="85" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 85 L 0 85 Z" fill="#0e9aa7"/>
+<rect width="220" height="85" rx="12" fill="none" stroke="#0e9aa7" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="110" y="21" text-anchor="middle">«static»</text>
+<text class="nm" x="110" y="39" text-anchor="middle" fill="#0e9aa7">BotLoader</text>
+<line x1="0" y1="46" x2="220" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ LoadAsync() : Task</text>
+</g>
+<g transform="translate(640,160)" filter="url(#sh)">
+<rect class="card" width="300" height="85" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 85 L 0 85 Z" fill="#94a3b8"/>
+<rect width="300" height="85" rx="12" fill="none" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="150" y="21" text-anchor="middle">«Discord.NET»</text>
+<text class="nm" x="150" y="39" text-anchor="middle" fill="#94a3b8">ModuleBase‹SocketCommandContext›</text>
+<line x1="0" y1="46" x2="300" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ ReplyAsync(text) : Task</text>
+</g>
+<g transform="translate(640,290)" filter="url(#sh)">
+<rect class="card" width="300" height="180" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 180 L 0 180 Z" fill="#0e9aa7"/>
+<rect width="300" height="180" rx="12" fill="none" stroke="#0e9aa7" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="150" y="21" text-anchor="middle">«Command»</text>
+<text class="nm" x="150" y="39" text-anchor="middle" fill="#0e9aa7">Comandos del Bot</text>
+<line x1="0" y1="46" x2="300" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">RecommendCommand · LikeCommand</text>
+<text class="mem" x="16" y="85">DislikeCommand · SetSorterCommand</text>
+<text class="mem" x="16" y="104">RegisterCommand · PlayContentCommand</text>
+<text class="mem" x="16" y="123">SaveContentCommand · HistoryCommand</text>
+<text class="mem" x="16" y="142">+ 10 comandos más …</text>
+<text class="mem" x="16" y="161">[Command] ExecuteAsync(args) : Task</text>
+</g>
+<g transform="translate(990,300)" filter="url(#sh)">
+<rect class="card" width="290" height="123" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 123 L 0 123 Z" fill="#0e9aa7"/>
+<rect width="290" height="123" rx="12" fill="none" stroke="#0e9aa7" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="145" y="21" text-anchor="middle">«static»</text>
+<text class="nm" x="145" y="39" text-anchor="middle" fill="#0e9aa7">CommandHelper</text>
+<line x1="0" y1="46" x2="290" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ DiscordNameToUser(name) : User</text>
+<text class="mem" x="16" y="85">+ GetUser(ctx,name)</text>
+<text class="mem" x="16" y="104">+ GetDisplayName(ctx,name)</text>
+</g>
+<polyline points="205,300 205,264" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="400,300 400,285 280,285 280,264" fill="none" stroke="#9aa2ae" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#vee)"/>
+<rect x="265.4" y="269" width="29.200000000000003" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="280" y="280" text-anchor="middle" class="elab">usa</text>
+<polyline points="790,290 790,245" fill="none" stroke="#7a828f" stroke-width="1.5" marker-end="url(#tri)"/>
+<rect x="765.8" y="267" width="48.400000000000006" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="790" y="278" text-anchor="middle" class="elab">hereda</text>
+<polyline points="940,360 990,360" fill="none" stroke="#9aa2ae" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#vee)"/>
+<g transform="translate(740,500)" filter="url(#sh)">
+<rect class="card" width="380" height="267" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 267 L 0 267 Z" fill="#e0870b"/>
+<rect width="380" height="267" rx="12" fill="none" stroke="#e0870b" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="190" y="21" text-anchor="middle">«Facade · Singleton»</text>
+<text class="nm" x="190" y="39" text-anchor="middle" fill="#e0870b">SystemFacade</text>
+<line x1="0" y1="46" x2="380" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">- instance: SystemFacade {static}</text>
+<text class="mem" x="16" y="85">- catalog: Catalog    - users: UserRepository</text>
+<text class="mem" x="16" y="104">- engine: RecommendationEngine</text>
+<line x1="0" y1="114" x2="380" y2="114" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="134">+ {static} Instance: SystemFacade</text>
+<text class="mem" x="16" y="153">+ RegisterUser()/Login(): User</text>
+<text class="mem" x="16" y="172">+ GetRecommendations(user): List‹IContent›</text>
+<text class="mem" x="16" y="191">+ GetRecommendationsBy(History/Prefs/Similar)</text>
+<text class="mem" x="16" y="210">+ GetSameArtistRecommendations(user, music)</text>
+<text class="mem" x="16" y="229">+ LikeContent/DislikeContent/SaveContent</text>
+<text class="mem" x="16" y="248">+ AddMusic/RemoveMusic/SetSorter/SetPrefs</text>
+</g>
+<polyline points="790,470 790,500" fill="none" stroke="#9aa2ae" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#vee)"/>
+<rect x="740.2" y="457" width="99.60000000000001" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="790" y="468" text-anchor="middle" class="elab">«use» Instance</text>
+<polyline points="1135,423 1135,478 1080,478 1080,500" fill="none" stroke="#9aa2ae" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#vee)"/>
+<g>
+<rect x="50" y="790" width="1080" height="670" rx="16" fill="#16a34a" fill-opacity="0.04" stroke="#16a34a" stroke-opacity="0.5" stroke-dasharray="2 5" stroke-width="1.4"/>
+<rect x="66" y="774" width="396.4" height="25" rx="6" fill="#16a34a"/>
+<text x="264.2" y="790.5" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12.5" font-family="Segoe UI,Arial,sans-serif">Dominio — Herencia (Template) · GRASP Expert / Creator</text>
+</g>
+<g transform="translate(90,850)" filter="url(#sh)">
+<rect class="card" width="240" height="153" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 153 L 0 153 Z" fill="#7a5af5"/>
+<rect width="240" height="153" rx="12" fill="none" stroke="#7a5af5" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="120" y="21" text-anchor="middle">«abstract»</text>
+<text class="nm" x="120" y="39" text-anchor="middle" fill="#7a5af5" font-style="italic">GenericUser</text>
+<line x1="0" y1="46" x2="240" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ Username : string</text>
+<text class="mem" x="16" y="85">+ Email : string</text>
+<text class="mem" x="16" y="104">- HashedPassword : string</text>
+<line x1="0" y1="114" x2="240" y2="114" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="134">+ LoginUser(user, pass) : bool</text>
+</g>
+<g transform="translate(90,1040)" filter="url(#sh)">
+<rect class="card" width="240" height="120" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 120 L 0 120 Z" fill="#16a34a"/>
+<rect width="240" height="120" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="120" y="21" text-anchor="middle" fill="#16a34a">User</text>
+<line x1="0" y1="32" x2="240" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">+ Preferences : UserPreferences</text>
+<text class="mem" x="16" y="71">+ History : List‹Interaction›</text>
+<line x1="0" y1="81" x2="240" y2="81" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="101">+ Consume(item) : void</text>
+</g>
+<g transform="translate(90,1240)" filter="url(#sh)">
+<rect class="card" width="240" height="71" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 71 L 0 71 Z" fill="#16a34a"/>
+<rect width="240" height="71" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="120" y="21" text-anchor="middle" fill="#16a34a">Admin</text>
+<line x1="0" y1="32" x2="240" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">+ Admin(user, email, pass)</text>
+</g>
+<g transform="translate(370,1040)" filter="url(#sh)">
+<rect class="card" width="250" height="120" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 120 L 0 120 Z" fill="#16a34a"/>
+<rect width="250" height="120" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="125" y="21" text-anchor="middle" fill="#16a34a">UserPreferences</text>
+<line x1="0" y1="32" x2="250" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">+ PreferredTags : List‹string›</text>
+<text class="mem" x="16" y="71">+ ExcludedTags : List‹string›</text>
+<line x1="0" y1="81" x2="250" y2="81" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="101">+ Allows(item) : bool</text>
+</g>
+<g transform="translate(370,1240)" filter="url(#sh)">
+<rect class="card" width="250" height="139" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 139 L 0 139 Z" fill="#16a34a"/>
+<rect width="250" height="139" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="125" y="21" text-anchor="middle" fill="#16a34a">Interaction</text>
+<line x1="0" y1="32" x2="250" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">+ Item : IContent</text>
+<text class="mem" x="16" y="71">+ Type : InteractionType</text>
+<text class="mem" x="16" y="90">+ Date : DateTime</text>
+<line x1="0" y1="100" x2="250" y2="100" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="120">+ IsRecent(days) : bool</text>
+</g>
+<g transform="translate(650,850)" filter="url(#sh)">
+<rect class="card" width="250" height="123" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 123 L 0 123 Z" fill="#2f7bed"/>
+<rect width="250" height="123" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="125" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="125" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IContent</text>
+<line x1="0" y1="46" x2="250" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ Title : string     + Tags : List‹string›</text>
+<text class="mem" x="16" y="85">+ Popularity : int   + Date : DateTime</text>
+<text class="mem" x="16" y="104">+ IsDeleted : bool</text>
+</g>
+<g transform="translate(650,1030)" filter="url(#sh)">
+<rect class="card" width="250" height="120" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 120 L 0 120 Z" fill="#16a34a"/>
+<rect width="250" height="120" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="125" y="21" text-anchor="middle" fill="#16a34a">Music</text>
+<line x1="0" y1="32" x2="250" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">- deleted : bool</text>
+<text class="mem" x="16" y="71">+ Artist / Album / Genre : string</text>
+<line x1="0" y1="81" x2="250" y2="81" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="101">+ MarkAsDeleted() : void</text>
+</g>
+<g transform="translate(660,1250)" filter="url(#sh)">
+<rect class="card" width="230" height="104" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 104 L 0 104 Z" fill="#64748b"/>
+<rect width="230" height="104" rx="12" fill="none" stroke="#64748b" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="115" y="21" text-anchor="middle">«enumeration»</text>
+<text class="nm" x="115" y="39" text-anchor="middle" fill="#64748b">InteractionType</text>
+<line x1="0" y1="46" x2="230" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">Played · Liked</text>
+<text class="mem" x="16" y="85">Disliked · Saved</text>
+</g>
+<polyline points="210,1040 210,1003" fill="none" stroke="#7a828f" stroke-width="1.5" marker-end="url(#tri)"/>
+<polyline points="150,1240 345,1240 345,1018 250,1018 250,1003" fill="none" stroke="#7a828f" stroke-width="1.5" marker-end="url(#tri)"/>
+<polyline points="775,1030 775,973" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="330,1095 370,1095" fill="none" stroke="#5b6472" stroke-width="1.5" marker-end="url(#vee)" marker-start="url(#diamond)"/>
+<rect x="341.8" y="1081" width="16.4" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="350" y="1092" text-anchor="middle" class="elab">1</text>
+<polyline points="330,1135 348,1135 348,1280 370,1280" fill="none" stroke="#5b6472" stroke-width="1.5" marker-end="url(#vee)" marker-start="url(#diamond)"/>
+<rect x="339.8" y="1214" width="16.4" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="348" y="1225" text-anchor="middle" class="elab">*</text>
+<polyline points="620,1285 660,1285" fill="none" stroke="#5b6472" stroke-width="1.5" marker-end="url(#vee)"/>
+<rect x="622.2" y="1271" width="35.6" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="640" y="1282" text-anchor="middle" class="elab">type</text>
+<polyline points="620,1330 632,1330 632,1012 735,1012 735,973" fill="none" stroke="#5b6472" stroke-width="1.5" marker-end="url(#vee)"/>
+<rect x="614.2" y="1109" width="35.6" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="632" y="1120" text-anchor="middle" class="elab">item</text>
+<polyline points="620,1090 636,1090 636,1006 805,1006 805,973" fill="none" stroke="#9aa2ae" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#vee)"/>
+<g>
+<rect x="1160" y="790" width="690" height="430" rx="16" fill="#2f7bed" fill-opacity="0.04" stroke="#2f7bed" stroke-opacity="0.5" stroke-dasharray="2 5" stroke-width="1.4"/>
+<rect x="1176" y="774" width="244.6" height="25" rx="6" fill="#2f7bed"/>
+<text x="1298.3" y="790.5" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12.5" font-family="Segoe UI,Arial,sans-serif">Persistencia — Repository · DIP</text>
+</g>
+<g transform="translate(1200,850)" filter="url(#sh)">
+<rect class="card" width="290" height="142" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 142 L 0 142 Z" fill="#2f7bed"/>
+<rect width="290" height="142" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="145" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="145" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IContentRepository</text>
+<line x1="0" y1="46" x2="290" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ AddItem(c)      + RemoveItem(i)</text>
+<text class="mem" x="16" y="85">+ GetByTitle(t) : IContent</text>
+<text class="mem" x="16" y="104">+ GetAll() : IEnumerable‹IContent›</text>
+<text class="mem" x="16" y="123">+ Update(t) : bool</text>
+</g>
+<g transform="translate(1200,1055)" filter="url(#sh)">
+<rect class="card" width="290" height="120" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 120 L 0 120 Z" fill="#16a34a"/>
+<rect width="290" height="120" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="145" y="21" text-anchor="middle" fill="#16a34a">Catalog</text>
+<line x1="0" y1="32" x2="290" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">- _items : List‹IContent›</text>
+<line x1="0" y1="62" x2="290" y2="62" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="82">+ GetAvailableItems() : List‹IContent›</text>
+<text class="mem" x="16" y="101">+ AddItem / RemoveItem / GetByTitle</text>
+</g>
+<g transform="translate(1520,850)" filter="url(#sh)">
+<rect class="card" width="290" height="142" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 142 L 0 142 Z" fill="#2f7bed"/>
+<rect width="290" height="142" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="145" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="145" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IUserRepository</text>
+<line x1="0" y1="46" x2="290" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ Add(u)          + Delete(name) : bool</text>
+<text class="mem" x="16" y="85">+ GetByUsername(n) : User</text>
+<text class="mem" x="16" y="104">+ GetAll() : IEnumerable‹User›</text>
+<text class="mem" x="16" y="123">+ Update(n) : bool</text>
+</g>
+<g transform="translate(1520,1055)" filter="url(#sh)">
+<rect class="card" width="290" height="101" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 101 L 0 101 Z" fill="#16a34a"/>
+<rect width="290" height="101" rx="12" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="145" y="21" text-anchor="middle" fill="#16a34a">UserRepository</text>
+<line x1="0" y1="32" x2="290" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">- _users : List‹User›</text>
+<line x1="0" y1="62" x2="290" y2="62" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="82">+ Add / GetByUsername / Delete</text>
+</g>
+<polyline points="1345,1055 1345,992" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="1665,1055 1665,992" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="900,767 900,1030 1345,1030 1345,1055" fill="none" stroke="#c07a12" stroke-width="1.6" marker-end="url(#vee)"/>
+<rect x="1092.6" y="1015" width="54.800000000000004" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="1120" y="1026" text-anchor="middle" class="elab">catalog</text>
+<polyline points="950,767 950,1018 1665,1018 1665,1055" fill="none" stroke="#c07a12" stroke-width="1.6" marker-end="url(#vee)"/>
+<rect x="1379" y="1003" width="42" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="1400" y="1014" text-anchor="middle" class="elab">users</text>
+<g>
+<rect x="50" y="1500" width="1800" height="540" rx="16" fill="#e11d63" fill-opacity="0.04" stroke="#e11d63" stroke-opacity="0.5" stroke-dasharray="2 5" stroke-width="1.4"/>
+<rect x="66" y="1484" width="574.6" height="25" rx="6" fill="#e11d63"/>
+<text x="353.3" y="1500.5" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="12.5" font-family="Segoe UI,Arial,sans-serif">Motor de Recomendación — Strategy · OCP · Pipeline (estrategia → filtros → orden)</text>
+</g>
+<g transform="translate(90,1580)" filter="url(#sh)">
+<rect class="card" width="310" height="185" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 185 L 0 185 Z" fill="#e11d63"/>
+<rect width="310" height="185" rx="12" fill="none" stroke="#e11d63" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="155" y="21" text-anchor="middle" fill="#e11d63">RecommendationEngine</text>
+<line x1="0" y1="32" x2="310" y2="32" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="52">- strategy : IRecommendationStrategy</text>
+<text class="mem" x="16" y="71">- filters : List‹IRecommendationFilter›</text>
+<text class="mem" x="16" y="90">- sorter : IRecommendationSorter</text>
+<line x1="0" y1="100" x2="310" y2="100" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="120">+ Recommend(user, items) : List‹IContent›</text>
+<text class="mem" x="16" y="139">+ SetSorter(sorter) : void</text>
+<line x1="0" y1="149" x2="310" y2="149" stroke="#e6eaf2" stroke-width="1"/>
+<text class="note" x="16" y="168">pipeline: estrategia → filtros → orden</text>
+</g>
+<g transform="translate(450,1560)" filter="url(#sh)">
+<rect class="card" width="290" height="85" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 85 L 0 85 Z" fill="#2f7bed"/>
+<rect width="290" height="85" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="145" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="145" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IRecommendationStrategy</text>
+<line x1="0" y1="46" x2="290" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ Recommend(user, items) : List‹IContent›</text>
+</g>
+<g transform="translate(790,1560)" filter="url(#sh)">
+<rect class="card" width="290" height="85" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 85 L 0 85 Z" fill="#2f7bed"/>
+<rect width="290" height="85" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="145" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="145" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IRecommendationFilter</text>
+<line x1="0" y1="46" x2="290" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ Apply(user, items) : List‹IContent›</text>
+</g>
+<g transform="translate(1130,1560)" filter="url(#sh)">
+<rect class="card" width="290" height="85" rx="12"/>
+<path d="M0 12 A12 12 0 0 1 12 0 L 12 85 L 0 85 Z" fill="#2f7bed"/>
+<rect width="290" height="85" rx="12" fill="none" stroke="#2f7bed" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="st" x="145" y="21" text-anchor="middle">«interface»</text>
+<text class="nm" x="145" y="39" text-anchor="middle" fill="#2f7bed" font-style="italic">IRecommendationSorter</text>
+<line x1="0" y1="46" x2="290" y2="46" stroke="#e6eaf2" stroke-width="1"/>
+<text class="mem" x="16" y="66">+ Sort(items) : List‹IContent›</text>
+</g>
+<g transform="translate(460,1690)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">PopularityStrategy</text>
+</g>
+<g transform="translate(460,1738)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">PopularityByArtistStrategy</text>
+</g>
+<g transform="translate(460,1786)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">BasedOnPreferences</text>
+</g>
+<g transform="translate(460,1834)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">BasedOnHistory</text>
+</g>
+<g transform="translate(460,1882)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">BasedOnSimilarUsers</text>
+</g>
+<g transform="translate(800,1690)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">ExcludeConsumedFilter</text>
+</g>
+<g transform="translate(800,1738)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">ExcludeTagsFilter</text>
+</g>
+<g transform="translate(1140,1690)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">PopularitySorter</text>
+</g>
+<g transform="translate(1140,1738)" filter="url(#sh)">
+<rect class="card" width="270" height="38" rx="9"/>
+<path d="M0 9 A9 9 0 0 1 9 0 L 9 38 L 0 38 Z" fill="#16a34a"/>
+<rect width="270" height="38" rx="9" fill="none" stroke="#16a34a" stroke-opacity="0.35" stroke-width="1.2"/>
+<text class="nm" x="138" y="24" text-anchor="middle" fill="#16a34a" font-size="13">NewestSorter</text>
+</g>
+<polyline points="460,1709 430,1709" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="460,1757 430,1757" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="460,1805 430,1805" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="460,1853 430,1853" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="460,1901 430,1901" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<line x1="430" y1="1709" x2="430" y2="1901" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="430,1709 430,1663 595,1663 595,1645" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="800,1709 770,1709" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="800,1757 770,1757" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<line x1="770" y1="1709" x2="770" y2="1757" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="770,1709 770,1663 935,1663 935,1645" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="1140,1709 1110,1709" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="1140,1757 1110,1757" fill="none" stroke="#7a828f" stroke-width="1.5"/>
+<line x1="1110" y1="1709" x2="1110" y2="1757" stroke="#7a828f" stroke-width="1.5"/>
+<polyline points="1110,1709 1110,1663 1275,1663 1275,1645" fill="none" stroke="#7a828f" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<polyline points="400,1650 450,1650" fill="none" stroke="#b01049" stroke-width="1.6" marker-end="url(#vee)"/>
+<rect x="388" y="1635" width="74" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="425" y="1646" text-anchor="middle" class="elab">strategy 1</text>
+<polyline points="400,1680 420,1680 420,1540 935,1540 935,1560" fill="none" stroke="#b01049" stroke-width="1.6" marker-end="url(#vee)"/>
+<rect x="566.2" y="1525" width="67.6" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="600" y="1536" text-anchor="middle" class="elab">filters *</text>
+<polyline points="400,1710 410,1710 410,1526 1275,1526 1275,1560" fill="none" stroke="#b01049" stroke-width="1.6" marker-end="url(#vee)"/>
+<rect x="869.4" y="1511" width="61.2" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="900" y="1522" text-anchor="middle" class="elab">sorter 1</text>
+<polyline points="740,620 28,620 28,1620 90,1620" fill="none" stroke="#c07a12" stroke-width="1.6" marker-end="url(#vee)"/>
+<rect x="3.799999999999997" y="889" width="48.400000000000006" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="28" y="900" text-anchor="middle" class="elab">engine</text>
+<polyline points="740,570 42,570 42,1280 90,1280" fill="none" stroke="#c07a12" stroke-width="1.5" marker-end="url(#vee)" marker-start="url(#diamond)"/>
+<rect x="11.399999999999999" y="749" width="61.2" height="16" rx="4" fill="#ffffff" stroke="#e6eaf2"/>
+<text x="42" y="760" text-anchor="middle" class="elab">admins *</text>
+<g filter="url(#sh)">
+<rect x="1500" y="1590" width="310" height="410" rx="12" fill="#ffffff" stroke="#dbe1ec"/>
+<text x="1655" y="1616" text-anchor="middle" font-weight="800" font-size="15" fill="#1f2937" font-family="Segoe UI,Arial">Referencias</text>
+<line x1="1514" y1="1628" x2="1796" y2="1628" stroke="#e6eaf2"/>
+<line x1="1516" y1="1652" x2="1558" y2="1652" stroke="#5b6472" stroke-width="1.6" marker-end="url(#triL)"/>
+<text x="1570" y="1656" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Generalización (herencia)</text>
+<line x1="1516" y1="1682" x2="1558" y2="1682" stroke="#5b6472" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#triL)"/>
+<text x="1570" y="1686" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Realización (implements)</text>
+<line x1="1516" y1="1712" x2="1558" y2="1712" stroke="#5b6472" stroke-width="1.6" marker-end="url(#veeL)"/>
+<text x="1570" y="1716" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Asociación / navegación</text>
+<line x1="1516" y1="1742" x2="1558" y2="1742" stroke="#9aa2ae" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#veeL)"/>
+<text x="1570" y="1746" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Dependencia / uso</text>
+<line x1="1530" y1="1772" x2="1558" y2="1772" stroke="#5b6472" stroke-width="1.6" marker-start="url(#diaL)"/>
+<text x="1570" y="1776" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Agregación (todo–parte)</text>
+<line x1="1514" y1="1796" x2="1796" y2="1796" stroke="#e6eaf2"/>
+<rect x="1516" y="1805" width="26" height="14" rx="4" fill="#2f7bed"/>
+<text x="1552" y="1816" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">«interface»</text>
+<rect x="1516" y="1827" width="26" height="14" rx="4" fill="#7a5af5"/>
+<text x="1552" y="1838" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">clase abstracta</text>
+<rect x="1516" y="1849" width="26" height="14" rx="4" fill="#16a34a"/>
+<text x="1552" y="1860" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">clase concreta</text>
+<rect x="1516" y="1871" width="26" height="14" rx="4" fill="#64748b"/>
+<text x="1552" y="1882" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">enumeración</text>
+<rect x="1516" y="1893" width="26" height="14" rx="4" fill="#e0870b"/>
+<text x="1552" y="1904" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Facade / Singleton</text>
+<rect x="1516" y="1915" width="26" height="14" rx="4" fill="#0e9aa7"/>
+<text x="1552" y="1926" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">Bot / Comandos</text>
+<rect x="1516" y="1937" width="26" height="14" rx="4" fill="#e11d63"/>
+<text x="1552" y="1948" font-size="12.5" fill="#374151" font-family="Segoe UI,Arial">núcleo del motor</text>
+</g>
+</svg>
