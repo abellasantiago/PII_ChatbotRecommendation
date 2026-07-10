@@ -16,7 +16,7 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <LangVersion>6</LangVersion>
-    <UserSecretsId><DiscordBotToken></UserSecretsId>
+    <UserSecretsId>bfab9ce9-5912-4aa4-8836-adb0101458cb</UserSecretsId>
   </PropertyGroup>
 
 </Project>

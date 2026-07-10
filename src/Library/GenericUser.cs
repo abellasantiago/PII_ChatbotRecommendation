@@ -42,7 +42,6 @@ namespace Proyecto2026
         /// <param name="username">Usuario a iniciar sesion</param>
         /// <param name="password">Contraseña del usuario</param>
         /// <returns>Retorna un bool dependiendo si el usuario ingreso correctamente</returns>
-        /// </summary>
         public bool LoginUser(string username, string password)
         {
             return Username == username && HashedPassword == password;

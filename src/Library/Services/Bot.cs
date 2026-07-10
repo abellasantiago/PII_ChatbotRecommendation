@@ -47,7 +47,7 @@ namespace Proyecto2026.Services
                 throw new Exception("Falta el token");
             }
 
-            logger.LogInformation($"Iniciando el con token {discordToken}");
+            logger.LogInformation("Iniciando el bot de Discord");
 
             serviceProvider = services;
 

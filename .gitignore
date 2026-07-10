@@ -6,6 +6,15 @@
 # dotenv files
 .env
 
+# Doxygen generated documentation
+docs/html/
+
+# Auto-generated XML doc files (GenerateDocumentationFile)
+src/**/*.xml
+
+# .NET user secrets (never commit tokens)
+secrets.json
+
 # User-specific files
 *.rsuser
 *.suo
